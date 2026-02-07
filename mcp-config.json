@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "selenium-mcp-server": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "target/selenium-testing-1.0-SNAPSHOT.jar"
+      ],
+      "cwd": "."
+    }
+  }
+}
