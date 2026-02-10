@@ -1,5 +1,10 @@
 package com.example;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -12,7 +17,6 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -37,12 +41,12 @@ public class OrangeHRMLoginTest {
         String username = "Admin";
         String password = "admin123";
         boolean success = false;
-        System.out.println("STEP 1: Navigating to login page...");
+        Allure.step("STEP 1: Navigating to login page...");
         try {
             driver.get(baseUrl);
-            System.out.println("PASS: Navigated to login page.");
+            Allure.step("Navigated to login page.");
         } catch (Exception e) {
-            System.out.println("FAIL: Could not navigate to login page.");
+            Allure.step("Could not navigate to login page.");
             captureScreenshot("navigation_error.png");
             return;
         }
@@ -50,30 +54,39 @@ public class OrangeHRMLoginTest {
         // Wait for page to load
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("input[name='username']")));
-            System.out.println("PASS: Login page loaded.");
+            Allure.step("Login page loaded.");
         } catch (Exception e) {
-            System.out.println("FAIL: Login page did not load.");
+            Allure.step("Login page did not load.");
             captureScreenshot("page_load_error.png");
             return;
         }
 
         // Enter username
         WebElement usernameField = findElementWithRetry(By.cssSelector("input[name='username']"), "Username field");
-        if (usernameField == null) return;
+        if (usernameField == null) {
+            Allure.step("Username field not found.");
+            return;
+        }
         usernameField.sendKeys(username);
-        System.out.println("PASS: Entered username.");
+        Allure.step("Entered username.");
 
         // Enter password
         WebElement passwordField = findElementWithRetry(By.cssSelector("input[name='password']"), "Password field");
-        if (passwordField == null) return;
+        if (passwordField == null) {
+            Allure.step("Password field not found.");
+            return;
+        }
         passwordField.sendKeys(password);
-        System.out.println("PASS: Entered password.");
+        Allure.step("Entered password.");
 
         // Click login
         WebElement loginButton = findElementWithRetry(By.cssSelector("button[type='submit']"), "Login button");
-        if (loginButton == null) return;
+        if (loginButton == null) {
+            Allure.step("Login button not found.");
+            return;
+        }
         loginButton.click();
-        System.out.println("PASS: Clicked login button.");
+        Allure.step("Clicked login button.");
 
         // Wait for navigation and dashboard
         try {
@@ -81,15 +94,15 @@ public class OrangeHRMLoginTest {
                 ExpectedConditions.urlContains("/dashboard"),
                 ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h6.oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module"))
             ));
-            System.out.println("PASS: Login successful, dashboard loaded.");
+            Allure.step("Login successful, dashboard loaded.");
             captureScreenshot("login_success.png");
             success = true;
         } catch (Exception e) {
-            System.out.println("FAIL: Login failed or dashboard not loaded.");
+            Allure.step("Login failed or dashboard not loaded.");
             captureScreenshot("login_failed.png");
         }
 
-        System.out.println("Final Result: " + (success ? "SUCCESS" : "FAILURE"));
+        Allure.step("Final Result: " + (success ? "SUCCESS" : "FAILURE"));
     }
 
     private WebElement findElementWithRetry(By by, String elementName) {
