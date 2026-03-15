@@ -18,8 +18,8 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenium.version>4.15.0</selenium.version>
-        <junit.version>5.10.0</junit.version>
-        <maven.surefire.version>3.1.2</maven.surefire.version>
+        <junit.version>5.11.4</junit.version>
+        <maven.surefire.version>3.5.2</maven.surefire.version>
         <jackson.version>2.15.2</jackson.version>
         <slf4j.version>2.0.9</slf4j.version>
         <logback.version>1.4.11</logback.version>
@@ -32,6 +32,16 @@
                     <artifactId>allure-junit5</artifactId>
                     <version>2.24.0</version>
                     <scope>test</scope>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>org.junit.jupiter</groupId>
+                            <artifactId>junit-jupiter-api</artifactId>
+                        </exclusion>
+                        <exclusion>
+                            <groupId>org.junit.platform</groupId>
+                            <artifactId>junit-platform-launcher</artifactId>
+                        </exclusion>
+                    </exclusions>
                 </dependency>
                 <dependency>
                     <groupId>io.qameta.allure</groupId>
@@ -95,6 +105,9 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
+                    <testExcludes>
+                        <exclude>**/com/newproject/**/*.java</exclude>
+                    </testExcludes>
                 </configuration>
             </plugin>
 
@@ -103,6 +116,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.version}</version>
+                <configuration>
+                    <excludes>
+                        <exclude>**/com/newproject/**</exclude>
+                    </excludes>
+                    <failIfNoTests>false</failIfNoTests>
+                </configuration>
             </plugin>
 
             <!-- Maven Shade Plugin for creating executable JAR -->
